@@ -4,7 +4,7 @@
 import Foundation
 
 struct ZenoFMProvider: MetadataProvider {
-	var pollInterval: TimeInterval? { 30 }
+	var pollInterval: TimeInterval? { nil }
 	func matches(streamUrl: URL) -> Bool {
 		let result = streamUrl.host?.contains("stream.zeno.fm") == true
 		return result
@@ -56,10 +56,16 @@ private class ZenoSSEDelegate: NSObject, URLSessionDataDelegate {
 		dataTask: URLSessionDataTask,
 		didReceive data: Data
 	) {
+		guard StreamInfo.shared.currentStreamUrl == streamUrl else {
+			dataTask.cancel()
+			session.invalidateAndCancel()
+			self.session = nil
+			return
+		}
 		guard let text = String(data: data, encoding: .utf8) else {
 			return
 		}
-		buffer += text
+		buffer += text.replacingOccurrences(of: "\r\n", with: "\n")
 
 		let events = buffer.components(separatedBy: "\n\n")
 		buffer = events.last ?? ""
@@ -67,14 +73,18 @@ private class ZenoSSEDelegate: NSObject, URLSessionDataDelegate {
 		for event in events.dropLast() {
 			guard !event.isEmpty else { continue }
 			for line in event.components(separatedBy: "\n") {
-				let prefix = "data: "
+				let prefix = "data:"
 				guard line.hasPrefix(prefix) else { continue }
 				let jsonString = String(line.dropFirst(prefix.count))
+					.trimmingCharacters(in: .whitespaces)
 				guard let jsonData = jsonString.data(using: .utf8),
 					let json = try? JSONSerialization.jsonObject(with: jsonData)
 						as? [String: Any]
 				else { continue }
 				guard StreamInfo.shared.currentStreamUrl == streamUrl else {
+					dataTask.cancel()
+					session.invalidateAndCancel()
+					self.session = nil
 					return
 				}
 				let streamTitle = (json["streamTitle"] as? String ?? "")

@@ -19,10 +19,10 @@ struct VRTRadioProvider: MetadataProvider {
 			"/vrtmax/livestream/audio/radio2-west-vlaanderen/",
 		"icecast.vrtcdn.be/klara": "/vrtmax/livestream/audio/klara/",
 		"icecast.vrtcdn.be/klaracontinuo":
-			"/vrtmax/livestream/audio/klara-continuo/",
-		"icecast.vrtcdn.be/stubru": "/vrtmax/livestream/audio/stubru/",
+			"/vrtmax/livestream/audio/klaracontinuo/",
+		"icecast.vrtcdn.be/stubru": "/vrtmax/livestream/audio/studio-brussel/",
 		"icecast.vrtcdn.be/mnm": "/vrtmax/livestream/audio/mnm/",
-		"icecast.vrtcdn.be/mnm_hits": "/vrtmax/livestream/audio/mnm-hits/",
+		"icecast.vrtcdn.be/mnm_hits": "/vrtmax/livestream/audio/mnmhits/",
 	]
 
 	private static let sortedKeys = streamToPage.keys.sorted {

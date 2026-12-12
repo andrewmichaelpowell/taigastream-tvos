@@ -28,7 +28,7 @@ struct BBCRadioProvider: MetadataProvider {
 		"bbc_asian_network":
 			"https://rms.api.bbc.co.uk/v2/services/bbc_asian_network/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_scotland":
-			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_scotland/segments/latest?experience=domestic&offset=0&limit=1",
+			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_scotland_fm/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_scotland_mw":
 			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_scotland_mw/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_orkney":
@@ -38,7 +38,7 @@ struct BBCRadioProvider: MetadataProvider {
 		"bbc_radio_nan_gaidheal":
 			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_nan_gaidheal/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_wales":
-			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_wales/segments/latest?experience=domestic&offset=0&limit=1",
+			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_wales_fm/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_wales_am":
 			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_wales_am/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_ulster":
@@ -110,7 +110,7 @@ struct BBCRadioProvider: MetadataProvider {
 		"bbc_radio_solent":
 			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_solent/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_solent_west_dorset":
-			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_west_dorset/segments/latest?experience=domestic&offset=0&limit=1",
+			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_solent_west_dorset/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_somerset_sound":
 			"https://rms.api.bbc.co.uk/v2/services/bbc_radio_somerset_sound/segments/latest?experience=domestic&offset=0&limit=1",
 		"bbc_radio_stoke":
